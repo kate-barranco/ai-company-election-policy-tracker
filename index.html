@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civic AI Index — AI Company Election Policy Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">CAI</span>
+      <div class="brand-text">
+        <span class="brand-title">Civic AI Index</span>
+        <span class="brand-sub">Election Policy Tracker</span>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Section navigation">
+      <a href="#overview">Overview</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#pages">All Pages</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="overview">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Public-interest research &middot; Non-partisan &middot; July 2026</p>
+      <h1>How seven AI companies say they'll handle elections — and where their words run out.</h1>
+      <p class="hero-dek">
+        A structured audit of every public-facing election and political-content policy published by
+        Google, Anthropic, OpenAI, xAI, Meta, Microsoft, and Perplexity — spanning 126 distinct pages,
+        blog posts, legal documents, and trust-center disclosures collected between 2018 and 2026.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#timeline">Explore the timeline</a>
+        <a class="btn btn-ghost" href="#comparison">Compare policies</a>
+      </div>
+    </div>
+    <div class="wrap stat-strip" id="stat-strip">
+      <!-- populated by JS -->
+    </div>
+  </section>
+
+  <section class="filter-bar" id="filters">
+    <div class="wrap filter-inner">
+      <div class="filter-group" id="filter-company">
+        <span class="filter-label">Company</span>
+        <div class="chip-row" id="chips-company"></div>
+      </div>
+      <div class="filter-group" id="filter-status">
+        <span class="filter-label">Policy status</span>
+        <div class="chip-row" id="chips-status"></div>
+      </div>
+      <div class="filter-group" id="filter-type">
+        <span class="filter-label">Page type</span>
+        <select id="select-type" class="select-control">
+          <option value="all">All types</option>
+        </select>
+      </div>
+      <div class="filter-group filter-search">
+        <span class="filter-label">Search</span>
+        <input id="search-input" type="search" class="text-control" placeholder="Search titles, summaries, URLs…">
+      </div>
+      <button class="btn btn-reset" id="reset-filters" type="button">Reset</button>
+    </div>
+    <div class="wrap filter-status-line">
+      <span id="result-count"></span>
+    </div>
+  </section>
+
+  <section class="timeline-section" id="timeline">
+    <div class="wrap">
+      <h2 class="section-title">Timeline of policy activity</h2>
+      <p class="section-dek">Every dated page in the audit, plotted by company and publish/update date. Larger,
+        filled markers mark dedicated election-policy documents; hollow markers mark pages that touch elections
+        only in passing (ads policy, trust centers, general usage terms). Drag or scroll to explore; click any
+        marker for details.</p>
+
+      <div class="timeline-controls">
+        <button class="btn btn-tiny" id="tl-zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+        <span class="tl-range" id="tl-range-label"></span>
+        <button class="btn btn-tiny" id="tl-zoom-in" type="button" aria-label="Zoom in">+</button>
+      </div>
+
+      <div class="timeline-scroll" id="timeline-scroll">
+        <svg id="timeline-svg" width="100%" height="100"></svg>
+      </div>
+
+      <div class="timeline-undated" id="timeline-undated">
+        <!-- populated by JS: chips for undated pages -->
+      </div>
+    </div>
+  </section>
+
+  <section class="comparison-section" id="comparison">
+    <div class="wrap">
+      <h2 class="section-title">Qualitative comparison</h2>
+      <p class="section-dek">How the seven companies stack up across five dimensions of election-readiness.
+        Click a company card to expand its full audit notes, or use the matrix to scan every company at once.</p>
+
+      <div class="comparison-toggle" role="tablist" aria-label="Comparison view">
+        <button class="tab-btn is-active" id="tab-cards" role="tab" aria-selected="true" type="button">Cards</button>
+        <button class="tab-btn" id="tab-matrix" role="tab" aria-selected="false" type="button">Matrix</button>
+        <button class="tab-btn" id="tab-radar" role="tab" aria-selected="false" type="button">Radar</button>
+      </div>
+
+      <div class="comparison-view" id="view-cards"></div>
+      <div class="comparison-view is-hidden" id="view-matrix"></div>
+      <div class="comparison-view is-hidden" id="view-radar">
+        <div class="radar-wrap">
+          <canvas id="radar-canvas" width="760" height="620" role="img" aria-label="Radar chart comparing companies across five election-readiness dimensions"></canvas>
+          <div class="radar-legend" id="radar-legend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pages-section" id="pages">
+    <div class="wrap">
+      <h2 class="section-title">All pages in the audit</h2>
+      <p class="section-dek">The full source-level dataset — every page a researcher found while searching each
+        company's site for election-related content, whether or not it amounted to a dedicated policy.</p>
+      <div class="table-wrap">
+        <table class="pages-table" id="pages-table">
+          <thead>
+            <tr>
+              <th data-sort="Company">Company</th>
+              <th data-sort="Title/Heading">Title</th>
+              <th data-sort="_page_type_bucket">Type</th>
+              <th data-sort="_date_sort">Date</th>
+              <th data-sort="Dedicated Election Policy?">Status</th>
+              <th class="no-sort">Summary</th>
+              <th class="no-sort">Source</th>
+            </tr>
+          </thead>
+          <tbody id="pages-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="methodology-section" id="methodology">
+    <div class="wrap">
+      <h2 class="section-title">Methodology &amp; limitations</h2>
+      <div class="methodology-grid">
+        <div>
+          <h3>How this was built</h3>
+          <p>Researchers searched each company's site and public statements using varied terminology —
+            "election integrity," "election safeguards," "political content policy," "voter information,"
+            "authoritative election information," "AI-generated political content," "usage policy political
+            campaigns," and "election misinformation" — checking trust &amp; safety pages, usage policies, help
+            centers, and dedicated blog posts rather than stopping at the first match.</p>
+          <p>Findings are self-reported and third-party claims as published by each company; this audit does not
+            independently verify enforcement outcomes through direct model testing. Several primary pages
+            (OpenAI, Microsoft, Meta, Perplexity) blocked automated fetches and were corroborated via cached
+            snippets, Wayback Machine snapshots, and independent press coverage — flagged per-page in the
+            Confidence/Notes field.</p>
+        </div>
+        <div>
+          <h3>Status legend</h3>
+          <ul class="legend-list">
+            <li><span class="dot dot-yes"></span><strong>Yes</strong> — a clearly dedicated, named election policy exists.</li>
+            <li><span class="dot dot-partial"></span><strong>Partial</strong> — election content exists but is folded into general content/ads/trust policy rather than a standalone commitment.</li>
+            <li><span class="dot dot-no"></span><strong>No</strong> — no dedicated election policy was discoverable at time of audit.</li>
+          </ul>
+          <h3>Prepared by</h3>
+          <p>Kate Barranco / Conscious Futures LLC, for NCoC Civic AI Index. Audit date: July 16, 2026. Dataset
+            last regenerated <span id="generated-date"></span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Civic AI Index is an independent, non-partisan research project. Not affiliated with any company audited
+      here. Data reflects publicly available information as of the audit date and may not reflect subsequent
+      changes.</p>
+  </div>
+</footer>
+
+<div class="popover" id="popover" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
