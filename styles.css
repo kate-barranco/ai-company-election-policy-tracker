@@ -314,10 +314,29 @@ section { padding: 64px 0; }
 .timeline-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
   margin-bottom: 16px;
 }
 .tl-range { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+
+.tl-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.tl-legend-item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.tl-legend-dot--filled { fill: var(--navy); stroke: var(--navy); }
+.tl-legend-dot--hollow { fill: #fff; stroke: var(--navy); stroke-width: 1.5px; }
+
+@media (max-width: 640px) {
+  .tl-legend { margin-left: 0; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .tl-legend-item { white-space: normal; }
+}
 
 .timeline-scroll {
   background: #fff;
